@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منظمة الجم - Gym Planner Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+       
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <div id="toast" class="toast"></div>
+
+        <!-- ===== LOGIN ===== -->
+        <div id="loginScreen" class="screen active">
+            <div class="logo"><i class="fas fa-dumbbell"></i></div>
+            <h1><span>GYM</span> PLANNER</h1>
+            <p style="color:#666;font-size:0.9rem;">نظّم تمارينك باحترافية</p>
+            <div class="role-buttons">
+                <button class="role-btn" onclick="showLoginForm('player')">
+                    <i class="fas fa-user"></i> لاعب
+                </button>
+                <button class="role-btn" onclick="showLoginForm('captain')">
+                    <i class="fas fa-crown"></i> كابتن
+                </button>
+            </div>
+
+            <div id="playerForm" class="login-form">
+                <label><i class="fas fa-user"></i> اسمك</label>
+                <input type="text" id="pName" placeholder="أحمد علي" />
+                <label><i class="fas fa-user-tie"></i> اسم الكابتن</label>
+                <input type="text" id="pCaptain" placeholder="محمد صلاح" />
+                <label><i class="fas fa-calendar-alt"></i> السن</label>
+                <input type="number" id="pAge" placeholder="25" />
+                <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                <input type="text" id="pPhone" placeholder="01012345678" />
+                <button class="submit-btn" onclick="loginPlayer()"><i class="fas fa-arrow-right"></i> دخول</button>
+            </div>
+
+            <div id="captainForm" class="login-form">
+                <label><i class="fas fa-crown"></i> اسمك (الكابتن)</label>
+                <input type="text" id="cName" placeholder="محمد صلاح" />
+                <label><i class="fas fa-calendar-alt"></i> السن</label>
+                <input type="number" id="cAge" placeholder="30" />
+                <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                <input type="text" id="cPhone" placeholder="01098765432" />
+                <button class="submit-btn" onclick="loginCaptain()"><i class="fas fa-arrow-right"></i> دخول</button>
+            </div>
+        </div>
+
+        <!-- ===== MAIN ===== -->
+        <div id="mainScreen" class="screen">
+            <div class="content-area" id="contentArea"></div>
+
+            <div class="bottom-nav">
+                <button class="nav-item active" data-tab="stopwatch">
+                    <i class="fas fa-stopwatch"></i>
+                    <span>استوب</span>
+                </button>
+                <button class="nav-item" data-tab="timer">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span>تايمر</span>
+                </button>
+                <button class="nav-item" data-tab="workout">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>جدول</span>
+                </button>
+                <button class="nav-item" data-tab="diet">
+                    <i class="fas fa-utensils"></i>
+                    <span>غذاء</span>
+                </button>
+                <button class="nav-item" data-tab="settings">
+                    <i class="fas fa-sliders-h"></i>
+                    <span>إعدادات</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+   
+</body>
+</html>
